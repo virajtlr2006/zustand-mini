@@ -17,7 +17,7 @@ import { Todo, TodoStore, useTodoStore } from '../store/TodoStore'
 import { Edit2, Trash2 } from 'lucide-react'
 import { useParams } from 'next/navigation'
 import { generateUniqueId } from '@/lib/generateuniqueno'
-import { addTodoAction, allTodoAction, deleteTodoAction } from '@/actions/todoActions'
+import { addTodoAction, allTodoAction, deleteTodoAction, updateTodoAction } from '@/actions/todoActions'
 
 // Define what our form fields look like
 type FormValues = {
@@ -64,11 +64,20 @@ const page = () => {
     }
 
     // Handler: Updating an existing Todo
-    const update: SubmitHandler<FormValues> = (data) => {
+    const update: SubmitHandler<FormValues> = async(data) => {
         if (!data.id) return
         // Update the item in the Zustand store
-        updateTodo({ id: data.id, title: data.title })
+        const updatedTodo: Todo = {
+            id: data.id,
+            title: data.title
+        }
+        updateTodo(updatedTodo)
         reset() // Clear the form after editing
+        setOpen(false)
+        
+        if(data.id){
+            await updateTodoAction(updatedTodo.id,updatedTodo)
+        }
     }
 
     // Function to fetch todos from the server and populate the Zustand store

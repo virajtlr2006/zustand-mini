@@ -21,3 +21,8 @@ export const deleteTodoAction = async (id:number) => {
     const deleteTodo = await db.delete(TodoTable).where(eq(TodoTable.id,Number(id))).returning()
     return deleteTodo
 }
+
+export const updateTodoAction = async (id:number,data:Todo) => {
+    const update = await db.update(TodoTable).set(data).where(eq(TodoTable.id,Number(id))).returning()
+    console.log(update)
+}
